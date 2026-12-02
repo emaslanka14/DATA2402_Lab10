@@ -1,27 +1,93 @@
 import pandas as pd
 
 def task1_load_explore():
+    task1 = dict()
 
     prices_df = pd.read_csv('prices.csv')
     trades_df = pd.read_csv('trades.csv')
+    task1['prices_df'] = prices_df
+    task1['trades_df'] = trades_df
 
     prices_first_five = prices_df.head(5)
-    trade_first_five = trades_df.head(5)
+    trades_first_five = trades_df.head(5)
+    task1['prices_first_five'] = prices_first_five
+    task1['trades_first_five'] = trades_first_five
 
-    prices_info = print(prices_df.info, prices_df.dtypes)
-    trades_info = print(trades_df.info, trades_df.dtypes)
+    prices_info = prices_df.info()
+    trades_info = trades_df.info()
+    prices_dtypes = prices_df.dtypes
+    trades_dtypes = trades_df.dtypes
+    task1['prices_info'] = prices_info
+    task1['trades_info'] = trades_info
+    task1['prices_dtypes'] = prices_dtypes
+    task1['trades_dtypes'] = trades_dtypes
 
-    prices_nan = print(prices_df.isna().sum())
-    trades_nan = print(trades_df.isna().sum())
+    prices_nan = prices_df.isna().sum()
+    trades_nan = trades_df.isna().sum()
+    task1['prices_nan'] = prices_nan
+    task1['trades_nan'] = trades_nan
     
-    common_cols = prices_df.columns.intersection(trades_df.columns)
+    trades_stock = trades_df['stock']
+    trade_purchase_date = trades_df['purchase_date']
+    prices_stock = prices_df['stock']
+    task1['trade_stock'] = trades_stock
+    task1['trade_purchase_date'] = trade_purchase_date
+    task1['prices_stock'] = prices_stock
 
-    return prices_df, trades_df
+    return prices_df, trades_df, task1
+
 
 
 def task2_group_trades(df):
-    trades_grouped = df.groupby(['stock'])
+    task2 = dict()
+    # Part A
+    trades_grouped_stock = df.groupby('stock')
+
+    stockgroup_sum = trades_grouped_stock['qty'].sum()
+
+    avg_qty = trades_grouped_stock['qty'].mean()
+
+    trade_count = trades_grouped_stock['trade_id'].count()
+
+    task2['trades_grouped_stock'] = trades_grouped_stock
+    task2['stockgroup_sum'] = stockgroup_sum
+    task2['avg_qty'] = avg_qty
+    task2['trade_count'] = trade_count
+
+    # Part B
+    trades_grouped_purchase = df.groupby('purchase_date')
+
+    purchasegroup_sum = trades_grouped_purchase['qty'].sum()
+
+    trade_count_day = trades_grouped_purchase['trade_id'].count()
+
+    trade_avg_qty = trades_grouped_purchase['qty'].mean()
+
+    task2['trades_grouped_purchase'] = trades_grouped_purchase
+    task2['purchasegroup_sum'] = purchasegroup_sum
+    task2['trade_count_day'] = trade_count_day
+    task2['trade_avg_qty'] = trade_avg_qty
+
+    return trades_grouped_stock, trades_grouped_purchase, task2
+
+
+if __name__ == '__main__':
+    
+    df1, df2, task1 = task1_load_explore()
+
+    task2_group_trades(df2)
+
+
+
+
+
 
     
+
+    
+
+
+
+
 
 
