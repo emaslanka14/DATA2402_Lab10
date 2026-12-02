@@ -40,14 +40,12 @@ def task1_load_explore():
 
 def task2_group_trades(df):
     task2 = dict()
+
     # Part A
     trades_grouped_stock = df.groupby('stock')
-
     stockgroup_sum = trades_grouped_stock['qty'].sum()
-
-    avg_qty = trades_grouped_stock['qty'].mean()
-
-    trade_count = trades_grouped_stock['trade_id'].count()
+    avg_qty = stockgroup_sum.mean()
+    trade_count = df['trade_id'].count()
 
     task2['trades_grouped_stock'] = trades_grouped_stock
     task2['stockgroup_sum'] = stockgroup_sum
@@ -56,12 +54,9 @@ def task2_group_trades(df):
 
     # Part B
     trades_grouped_purchase = df.groupby('purchase_date')
-
     purchasegroup_sum = trades_grouped_purchase['qty'].sum()
-
     trade_count_day = trades_grouped_purchase['trade_id'].count()
-
-    trade_avg_qty = trades_grouped_purchase['qty'].mean()
+    trade_avg_qty = df['qty'].mean()
 
     task2['trades_grouped_purchase'] = trades_grouped_purchase
     task2['purchasegroup_sum'] = purchasegroup_sum
@@ -70,12 +65,36 @@ def task2_group_trades(df):
 
     return trades_grouped_stock, trades_grouped_purchase, task2
 
+def task3_group_prices(df):
+    task3 = dict()
+    
+    price_grouped_stock = df.groupby('stock')
+
+    stock_avg_price = price_grouped_stock['price'].mean()
+
+    stock_min_price = price_grouped_stock['price'].min()
+    stock_max_price = price_grouped_stock['price'].max()
+
+    multiple_stats = price_grouped_stock['price'].agg(['sum', 'mean', 'max'])
+
+    task3['price_grouped_stock'] = price_grouped_stock
+    task3['stock_avg_price'] = stock_avg_price
+    task3['stock_min_price'] = stock_min_price
+    task3['stock_max_price'] = stock_max_price
+    task3['multiple_stats'] = multiple_stats
+
+    return task3
+
 
 if __name__ == '__main__':
     
     df1, df2, task1 = task1_load_explore()
 
-    task2_group_trades(df2)
+    trades_grouped_stock, trades_grouped_purchase, task2 = task2_group_trades(df2)
+
+    task3 = task3_group_prices(df1)
+
+    
 
 
 
